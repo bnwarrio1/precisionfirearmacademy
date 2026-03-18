@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision Firearm Academy | NRA Certified Training — Chicago</title>
+    <meta name="description" content="Professional firearms safety and concealed carry certification training in the Chicago metropolitan area. NRA Certified Instructors. 16-hour CCL courses, basic pistol, home defense, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0C0E12;
+            --bg2: #13161D;
+            --bg3: #1A1E28;
+            --border: #252A36;
+            --red: #B71C1C;
+            --red-light: #E53935;
+            --red-dim: rgba(183, 28, 28, 0.12);
+            --orange: #E65100;
+            --orange-light: #FF8F00;
+            --text: #F0F0F0;
+            --text2: #9AA0AE;
+            --text3: #5A6070;
+            --white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(12, 14, 18, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--red), var(--red-light));
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .nav-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .nav-name span { color: var(--red-light); }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text2);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--red-light); }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--red), var(--red-light)) !important;
+            color: var(--white) !important;
+            padding: 9px 22px;
+            border-radius: 6px;
+            font-weight: 700 !important;
+            transition: transform 0.2s, box-shadow 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(229, 57, 53, 0.3);
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 32px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 50% 30%, rgba(183, 28, 28, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(230, 81, 0, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--red-dim);
+            border: 1px solid rgba(183, 28, 28, 0.3);
+            border-radius: 50px;
+            padding: 6px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--red-light);
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 68px);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.8s ease 0.1s both;
+        }
+
+        .hero h1 .red {
+            background: linear-gradient(135deg, var(--red-light), var(--orange-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: clamp(16px, 2vw, 19px);
+            font-weight: 300;
+            color: var(--text2);
+            max-width: 600px;
+            margin: 0 auto 36px;
+            animation: fadeIn 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 0.8s ease 0.3s both;
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, var(--red), var(--red-light));
+            color: var(--white);
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(229, 57, 53, 0.3);
+        }
+
+        .btn-dark {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-dark:hover { border-color: var(--red-light); }
+
+        /* TRUST */
+        .trust {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 36px 32px;
+        }
+
+        .trust-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .trust-num {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--red-light);
+        }
+
+        .trust-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* SECTION STYLING */
+        .section-label {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--red-light);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            font-size: 16px;
+            color: var(--text2);
+            font-weight: 300;
+            max-width: 550px;
+            margin: 0 auto 56px;
+        }
+
+        /* COURSES */
+        .courses {
+            padding: 100px 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .course-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            transition: border-color 0.3s, transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--red-light), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .course-card:hover::before { opacity: 1; }
+        .course-card:hover {
+            border-color: rgba(229, 57, 53, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .course-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--red-dim);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .course-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .course-card p {
+            font-size: 14px;
+            color: var(--text2);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .course-tag {
+            display: inline-block;
+            background: var(--red-dim);
+            color: var(--red-light);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        /* FEATURED CCL */
+        .ccl {
+            padding: 80px 32px;
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .ccl-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .ccl-text h2 {
+            font-size: clamp(24px, 3vw, 34px);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 16px;
+        }
+
+        .ccl-text h2 span { color: var(--red-light); }
+
+        .ccl-text p {
+            font-size: 15px;
+            color: var(--text2);
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .ccl-list {
+            list-style: none;
+        }
+
+        .ccl-list li {
+            padding: 10px 0;
+            font-size: 15px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .ccl-list li:last-child { border-bottom: none; }
+
+        .ccl-list li::before {
+            content: '✓';
+            color: var(--red-light);
+            font-weight: 700;
+            width: 24px;
+            height: 24px;
+            background: var(--red-dim);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 13px;
+        }
+
+        .ccl-card {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ccl-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), var(--red-light), var(--orange-light));
+        }
+
+        .ccl-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .ccl-card .hours {
+            font-size: 14px;
+            color: var(--red-light);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .ccl-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .ccl-detail:last-child { border-bottom: none; }
+
+        .ccl-detail .label { color: var(--text2); font-weight: 300; }
+        .ccl-detail .value { font-weight: 600; }
+
+        .ccl-cta {
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        /* ABOUT */
+        .about {
+            padding: 100px 32px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about p {
+            font-size: 16px;
+            color: var(--text2);
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .nra-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 28px;
+            margin-top: 24px;
+        }
+
+        .nra-badge .shield { font-size: 32px; }
+
+        .nra-badge-text {
+            text-align: left;
+        }
+
+        .nra-badge-text h4 {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .nra-badge-text p {
+            font-size: 12px;
+            color: var(--text2);
+            margin: 0;
+        }
+
+        /* CONTACT */
+        .contact {
+            padding: 80px 32px;
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info h2 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 12px;
+        }
+
+        .contact-info > p {
+            font-size: 15px;
+            color: var(--text2);
+            font-weight: 300;
+            margin-bottom: 32px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-detail:last-child { border-bottom: none; }
+
+        .contact-d-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--red-dim);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-d-text h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-d-text p,
+        .contact-d-text a {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .contact-d-text a:hover { color: var(--red-light); }
+
+        .contact-form {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px;
+        }
+
+        .contact-form h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text2);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus { border-color: var(--red-light); }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--red), var(--red-light));
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(229, 57, 53, 0.3);
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: var(--text3);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover { color: var(--red-light); }
+
+        .footer-copy {
+            font-size: 12px;
+            color: var(--text3);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .courses-grid { grid-template-columns: 1fr; }
+            .ccl-inner { grid-template-columns: 1fr; }
+            .contact-inner { grid-template-columns: 1fr; }
+            .trust-inner { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+            .mobile-menu { display: block; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .trust-inner { grid-template-columns: 1fr 1fr; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a class="nav-brand" href="#">
+                <div class="nav-icon">🎯</div>
+                <div class="nav-name">Precision <span>Firearm Academy</span></div>
+            </a>
+            <div class="nav-links">
+                <a href="#courses">Courses</a>
+                <a href="#ccl">Concealed Carry</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="https://square.site/book/LCDJY5JXBZZ3T/precision-firearm-academy-llc-bridgeview-il" class="nav-cta" target="_blank">Book Now</a>
+            </div>
+            <button class="mobile-menu" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'">☰</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🛡️ NRA Certified Instructors</div>
+            <h1>Safety First.<br><span class="red">Precision Always.</span></h1>
+            <p class="hero-sub">
+                Professional firearms safety and concealed carry certification training 
+                in the Chicago metropolitan area. Taught by NRA Certified Instructors 
+                with real-world experience.
+            </p>
+            <div class="hero-buttons">
+                <a href="https://square.site/book/LCDJY5JXBZZ3T/precision-firearm-academy-llc-bridgeview-il" class="btn-red" target="_blank">
+                    📅 Book a Class
+                </a>
+                <a href="#courses" class="btn-dark">
+                    📋 View Courses
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST -->
+    <div class="trust">
+        <div class="trust-inner">
+            <div>
+                <div class="trust-num">NRA</div>
+                <div class="trust-label">Certified</div>
+            </div>
+            <div>
+                <div class="trust-num">IL</div>
+                <div class="trust-label">State Approved</div>
+            </div>
+            <div>
+                <div class="trust-num">16hr</div>
+                <div class="trust-label">CCL Course</div>
+            </div>
+            <div>
+                <div class="trust-num">5+</div>
+                <div class="trust-label">Years Training</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COURSES -->
+    <section class="courses" id="courses">
+        <div class="section-label">Training Programs</div>
+        <h2 class="section-title">Our Courses</h2>
+        <p class="section-sub">From first-time owners to experienced shooters — we have a course for every skill level.</p>
+
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-icon">🎯</div>
+                <div class="course-tag">Most Popular</div>
+                <h3>16-Hour Concealed Carry Certification</h3>
+                <p>Complete Illinois CCL certification course. Classroom instruction plus live-fire range qualification (21 of 30 hits). Receive your signed certificate upon completion.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">🔄</div>
+                <div class="course-tag">Renewal</div>
+                <h3>3-Hour CCL Renewal</h3>
+                <p>Renew your Illinois Concealed Carry License with our 3-hour refresher course. Stay current on laws, safety protocols, and qualification requirements.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">🔫</div>
+                <h3>Basic Pistol Course</h3>
+                <p>Learn the fundamentals of pistol safety, handling, and marksmanship. Perfect for first-time gun owners and those new to handguns.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">🏠</div>
+                <h3>Home Defense Course</h3>
+                <p>Learn how to safely and effectively defend your home and family. Covers firearm selection, home security, situational awareness, and legal considerations.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">📚</div>
+                <h3>Firearm Ownership Education</h3>
+                <p>Comprehensive education on responsible firearm ownership, storage, maintenance, and Illinois firearm laws. Essential knowledge for every gun owner.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">⚖️</div>
+                <h3>Carry Safety &amp; Rights</h3>
+                <p>Understand your rights and responsibilities as a concealed carry license holder. Learn the legal framework, use-of-force laws, and safe carry practices.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CCL DETAIL -->
+    <section class="ccl" id="ccl">
+        <div class="ccl-inner">
+            <div class="ccl-text">
+                <div class="section-label" style="text-align:left;">Featured Course</div>
+                <h2>Illinois <span>Concealed Carry</span> License Certification</h2>
+                <p>Anyone aged 21 and over is welcome and encouraged to apply for a concealed carry license issued by the Illinois State Police. Our 16-hour course provides everything you need to qualify.</p>
+                <ul class="ccl-list">
+                    <li>No FOID card required to take the class</li>
+                    <li>No personal firearm needed — training firearms provided</li>
+                    <li>Reference materials included in course cost</li>
+                    <li>Range fees, ammunition, and targets included</li>
+                    <li>Classroom instruction + live-fire qualification</li>
+                    <li>Illinois State Certified &amp; Approved Curriculum</li>
+                </ul>
+            </div>
+            <div>
+                <div class="ccl-card">
+                    <h3>16-Hour CCL Course</h3>
+                    <div class="hours">Illinois State Approved Curriculum</div>
+                    <div class="ccl-detail">
+                        <span class="label">Duration</span>
+                        <span class="value">16 Hours (2 days)</span>
+                    </div>
+                    <div class="ccl-detail">
+                        <span class="label">Age Requirement</span>
+                        <span class="value">21+</span>
+                    </div>
+                    <div class="ccl-detail">
+                        <span class="label">FOID Required?</span>
+                        <span class="value">No</span>
+                    </div>
+                    <div class="ccl-detail">
+                        <span class="label">Firearm Provided?</span>
+                        <span class="value">Yes</span>
+                    </div>
+                    <div class="ccl-detail">
+                        <span class="label">Ammo &amp; Range</span>
+                        <span class="value">Included</span>
+                    </div>
+                    <div class="ccl-detail">
+                        <span class="label">Qualification</span>
+                        <span class="value">21/30 hits</span>
+                    </div>
+                    <div class="ccl-detail">
+                        <span class="label">Locations</span>
+                        <span class="value">Chicago Metro Area</span>
+                    </div>
+                    <div class="ccl-cta">
+                        <a href="https://square.site/book/LCDJY5JXBZZ3T/precision-firearm-academy-llc-bridgeview-il" class="btn-red" target="_blank" style="width:100%;justify-content:center;">Book This Course</a>
+                    </div>
+                </div>
+                <p style="font-size:12px;color:var(--text3);margin-top:12px;text-align:center;">
+                    * Fingerprints and IL State Police license fees are not included in course cost.<br>
+                    Apply for your FOID/CCL at <a href="https://www.ispfsb.com/" style="color:var(--red-light);text-decoration:none;" target="_blank">ispfsb.com</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Who We Are</h2>
+        <p>Precision Firearm Academy LLC was founded in 2020 to provide professional firearms safety and concealed carry certification training to individuals seeking to own or carry a concealed pistol for personal safety and protection.</p>
+        <p>Our courses are taught by NRA Certified Instructors in various locations within the Chicago metropolitan and suburban areas. We believe that responsible firearm ownership starts with proper education, and we're committed to providing the highest quality training in a safe, professional environment.</p>
+        <div class="nra-badge">
+            <div class="shield">🛡️</div>
+            <div class="nra-badge-text">
+                <h4>NRA Certified Instructors</h4>
+                <p>Illinois State Certified &amp; Approved Curriculum</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="contact-inner">
+            <div class="contact-info">
+                <h2>Get In Touch</h2>
+                <p>Ready to sign up for a class? Have questions about our courses? Reach out — we're here to help.</p>
+
+                <div class="contact-detail">
+                    <div class="contact-d-icon">📞</div>
+                    <div class="contact-d-text">
+                        <h4>Phone</h4>
+                        <a href="tel:+17738271858">(773) 827-1858</a>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-d-icon">✉️</div>
+                    <div class="contact-d-text">
+                        <h4>Email</h4>
+                        <a href="mailto:precisionfirearmacademy@gmail.com">precisionfirearmacademy@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-d-icon">📍</div>
+                    <div class="contact-d-text">
+                        <h4>Location</h4>
+                        <p>Chicago Metropolitan Area</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-d-icon">🕐</div>
+                    <div class="contact-d-text">
+                        <h4>Schedule</h4>
+                        <p>By appointment only</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form action="mailto:precisionfirearmacademy@gmail.com" method="post" enctype="text/plain">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" name="name" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" placeholder="Your email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" name="phone" placeholder="Your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea name="message" placeholder="What course are you interested in?"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <a href="#courses">Courses</a>
+            <a href="#ccl">Concealed Carry</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="https://square.site/book/LCDJY5JXBZZ3T/precision-firearm-academy-llc-bridgeview-il" target="_blank">Book Now</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Precision Firearm Academy LLC. All rights reserved. | Chicago Metropolitan Area | (773) 827-1858</p>
+    </footer>
+
+</body>
+</html>
